@@ -24,7 +24,28 @@ sudo nix run nix-darwin -- switch --flake .#MacBook-Pro
 sudo darwin-rebuild switch --flake .#MacBook-Pro
 ```
 
-Pi itself is installed separately. Home Manager links the Pi extensions,
+Pi itself is installed separately in the user Nix profile:
+
+```sh
+nix profile add github:earendil-works/pi/stable
+pi install npm:pi-unsloth-webtools
+```
+
+Update Pi and its installed extension packages together with:
+
+```sh
+bash scripts/update-pi.sh
+```
+
+The script uses `nix profile upgrade pi` for the runtime and then
+`pi update --extensions` for packages. `pi update` alone cannot update a
+Nix-managed installation. Restart Pi with `pi --continue` afterward; `/reload`
+does not replace the running runtime. The custom extensions in `pi/extensions/`
+are maintained here, not downloaded by the package updater; Home Manager
+activates changes to their Nix-managed links during a rebuild. Do not install
+the upstream tmux notification extension alongside the custom one below.
+
+Home Manager links the Pi extensions,
 user instructions, MCP wrapper scripts and status helper, merges model defaults
 into Pi's existing settings (without replacing installed packages/device ID),
 and installs the Titan MCP dependency tree. `gpt-5.6-sol` remains available for
