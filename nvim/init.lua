@@ -74,6 +74,11 @@ require("lazy").setup({
     end,
   },
   {
+    -- Dedicated MSL syntax; the C++ parser misreads Metal address spaces/attributes.
+    "Willinki/tree-sitter-metal",
+    lazy = false, -- Register .metal before the first buffer is opened.
+  },
+  {
     "nvim-treesitter/nvim-treesitter",
     branch = "master",
     build = ":TSUpdate",

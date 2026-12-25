@@ -122,7 +122,13 @@ service. The previous assistant's personal memory can be kept privately under
 ## Other applications
 
 Neovim plugins restore via `lazy.nvim` and `lazy-lock.json`; its Python/Jupyter
-environment is provided by Nix or the bootstrap. LaTeX/PDF preview uses
+environment is provided by Nix or the bootstrap. Metal shaders (`*.metal`) use
+[tree-sitter-metal](https://github.com/Willinki/tree-sitter-metal), loaded at startup
+for filetype detection and dedicated Metal syntax highlighting (no shader parser or
+SDK required). It inherits C++ comment/indent settings without attaching the C++
+Tree-sitter parser to shaders. After activating a changed Nix configuration, reopen
+Neovim; Lazy installs missing plugins automatically (`:Lazy install` also works).
+LaTeX/PDF preview uses
 Tectonic, Ghostscript and ImageMagick. Import `vimium-c/settings.json` through
 Vimium C's **Backup and Restore** page.
 
