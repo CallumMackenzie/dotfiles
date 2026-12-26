@@ -18,4 +18,8 @@ hs.hotkey.bind({ "cmd", "alt" }, "6", function()
   hs.application.launchOrFocus("Messages")
 end)
 
+hs.hotkey.bind({ "cmd", "alt" }, "5", function()
+  hs.application.launchOrFocus("Xcode")
+end)
+
 hs.alert.show("Hammerspoon config loaded")
